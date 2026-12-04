@@ -25,6 +25,24 @@ npx skills add Totum-Run-LLC/totum-skills
 Or copy by hand. Each skill is a folder that holds a `SKILL.md`. Copy the
 folders you want from `skills/` into your agent's skills directory.
 
+## Try offline in five seconds
+
+`skills/totum-verify-receipts/examples/` ships a demo-only Ed25519 public key
+(`demo-only-not-production`, not a Totum production key) with one valid receipt
+and one tampered receipt. After a one-time install of `totum-verify`, both
+verification commands run completely offline:
+
+```bash
+# One-time prerequisite (requires network):
+pip install totum-verify==0.2.2
+
+# Offline verification checks (no network required):
+totum-verify --receipt skills/totum-verify-receipts/examples/valid-receipt.json \
+  --keys skills/totum-verify-receipts/examples/demo-pubkey.json --json
+totum-verify --receipt skills/totum-verify-receipts/examples/tampered-receipt.json \
+  --keys skills/totum-verify-receipts/examples/demo-pubkey.json --json
+```
+
 ## Validation
 
 `scripts/validate_skills.py` checks the Agent Skills frontmatter rules with a

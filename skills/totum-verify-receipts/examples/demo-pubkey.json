@@ -1,0 +1,6 @@
+{
+  "kid": "demo-only-not-production",
+  "alg": "Ed25519",
+  "pub_b64": "rTVSSZz+OjLgy5q+qjOGRFUnQZKqBjSlX1CXRIUEb1U=",
+  "note": "Demo-only public key for offline testing; not a Totum production key."
+}

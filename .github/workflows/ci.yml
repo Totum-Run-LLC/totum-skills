@@ -18,8 +18,39 @@ jobs:
       - name: Install validator dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pyyaml pytest
+          pip install pyyaml pytest totum-verify==0.2.2
       - name: Test the validator
         run: pytest -v tests
       - name: Validate skill frontmatter
         run: python scripts/validate_skills.py skills
+      - name: Verify offline demo receipt fixtures
+        run: |
+          python - <<'PY'
+          import json, subprocess, sys
+          ok = subprocess.run(
+              [
+                  "totum-verify",
+                  "--receipt", "skills/totum-verify-receipts/examples/valid-receipt.json",
+                  "--keys", "skills/totum-verify-receipts/examples/demo-pubkey.json",
+                  "--json",
+              ],
+              capture_output=True, text=True,
+          )
+          assert ok.returncode == 0, (ok.returncode, ok.stdout, ok.stderr)
+          data_ok = json.loads(ok.stdout)
+          assert data_ok["ok"] is True and data_ok["signature_state"] == "verified", data_ok
+
+          bad = subprocess.run(
+              [
+                  "totum-verify",
+                  "--receipt", "skills/totum-verify-receipts/examples/tampered-receipt.json",
+                  "--keys", "skills/totum-verify-receipts/examples/demo-pubkey.json",
+                  "--json",
+              ],
+              capture_output=True, text=True,
+          )
+          assert bad.returncode == 1, (bad.returncode, bad.stdout, bad.stderr)
+          data_bad = json.loads(bad.stdout)
+          assert data_bad["ok"] is False and data_bad["payload_hash_ok"] is False and data_bad["signature_state"] == "invalid", data_bad
+          print("Offline demo fixtures verified:", data_ok["tx_id"])
+          PY

@@ -1,0 +1,16 @@
+{
+  "tx_id": "4d84ed5d419d3b56",
+  "parent_tx_id": null,
+  "ts": "2026-12-03T13:15:00Z",
+  "kind": "action_receipt",
+  "actor_id": "demo-approver",
+  "payload_hash": "9745511b98f92057a6ded3e074cb56cd544a2a8dcd87b0eaaba0293aee701c0f",
+  "payload": {
+    "action": "send_customer_email",
+    "to": "billing@example.com",
+    "subject": "Seasonal rooftop inspection credit",
+    "body_text": "We reserved a 35% seasonal rooftop inspection credit through Nov 30.",
+    "amount_cents": 0
+  },
+  "signature": "demo-only-not-production:vleZiTp2qNpb+y33YMycl6V2WjwcDHssdmwMGnjVgLs47VXSg1iTtejjrBOr71AqkWNn+N0aT08mF99aBLdcCQ=="
+}
